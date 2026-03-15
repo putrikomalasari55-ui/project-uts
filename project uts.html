@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids Fun Putri</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      width: 100%;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      color: #1e73be;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #ff9800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #222;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ff9800;
+    }
+
+    .nav-btn {
+      background: #2f80ed;
+      color: white !important;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      background: #1565c0;
+    }
+
+    /* HERO */
+    .hero {
+      width: 100%;
+      height: 92vh;
+      background: url("hero.webp") center/cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-overlay {
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      padding: 0 70px;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      color: white;
+    }
+
+    .hero-content h1 {
+      font-size: 58px;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 21px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #2f80ed;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #1565c0;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: #ff9800;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: #e68900;
+    }
+
+    /* SECTION UMUM */
+    section {
+      padding: 80px 70px;
+    }
+
+    .section-title {
+      font-size: 42px;
+      margin-bottom: 18px;
+      color: #1e2a3a;
+      text-align: center;
+    }
+
+    .section-desc {
+      max-width: 800px;
+      margin: 0 auto 45px;
+      text-align: center;
+      font-size: 18px;
+      color: #555;
+    }
+
+    /* ABOUT */
+    .about {
+      background: #fff;
+    }
+
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .about-text h2 {
+      font-size: 44px;
+      color: #1e2a3a;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      font-size: 19px;
+      color: #444;
+      margin-bottom: 18px;
+      text-align: justify;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      display: block;
+    }
+
+    /* SERVICES */
+    .services {
+      background: linear-gradient(180deg, #f5fbff, #ffffff);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 30px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-content {
+      padding: 22px;
+    }
+
+    .service-content h3 {
+      font-size: 24px;
+      color: #1e2a3a;
+      margin-bottom: 10px;
+    }
+
+    .service-content p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    /* GALLERY */
+    .gallery {
+      background: #fff8f0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      transition: 0.3s;
+      display: block;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(90deg, #2f80ed, #56ccf2);
+      color: white;
+      text-align: center;
+      border-radius: 0;
+    }
+
+    .cta h2 {
+      font-size: 42px;
+      margin-bottom: 18px;
+    }
+
+    .cta p {
+      font-size: 20px;
+      max-width: 800px;
+      margin: 0 auto 28px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: white;
+    }
+
+    .contact-box {
+      max-width: 900px;
+      margin: auto;
+      background: #f9fcff;
+      padding: 35px;
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-box form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .contact-box input,
+    .contact-box textarea {
+      width: 100%;
+      padding: 15px 18px;
+      border: 1px solid #d8e3ef;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .contact-box textarea {
+      resize: none;
+      min-height: 130px;
+    }
+
+    .contact-box button {
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1e2a3a;
+      color: white;
+      text-align: center;
+      padding: 22px;
+      font-size: 15px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .about-container,
+      .service-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content h1 {
+        font-size: 44px;
+      }
+
+      .navbar {
+        padding: 18px 30px;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      section {
+        padding: 60px 30px;
+      }
+
+      .hero-overlay {
+        padding: 0 30px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero {
+        height: 85vh;
+      }
+
+      .hero-content h1 {
+        font-size: 34px;
+      }
+
+      .hero-content p {
+        font-size: 17px;
+      }
+
+      .section-title,
+      .about-text h2,
+      .cta h2 {
+        font-size: 30px;
+      }
+
+      .service-card img,
+      .gallery-grid img {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Kids <span>Fun</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact" class="nav-btn">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1>Selamat Datang di Kids Fun</h1>
+        <p>
+          Tempat bermain dan belajar anak yang seru, aman, kreatif, dan penuh warna.
+          Kids Fun hadir untuk memberikan pengalaman terbaik bagi si kecil.
+        </p>
+        <div class="hero-buttons">
+          <a href="#services" class="btn-primary">Lihat Layanan</a>
+          <a href="#contact" class="btn-secondary">Hubungi Kami</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="about-container">
+      <div class="about-text">
+        <h2>Tempat Bermain yang Seru dan Edukatif</h2>
+        <p>
+          Kids Fun adalah tempat bermain anak yang dirancang untuk menciptakan suasana
+          ceria, nyaman, dan menyenangkan. Anak-anak dapat bermain sambil belajar
+          melalui berbagai aktivitas yang menarik.
+        </p>
+        <p>
+          Dengan fasilitas yang modern, staf yang ramah, dan lingkungan yang aman,
+          Kids Fun menjadi pilihan terbaik untuk rekreasi keluarga, acara ulang tahun,
+          kelas seni, dan aktivitas kelompok anak.
+        </p>
+      </div>
+      <div class="about-image">
+        <img src="kids fun.jpg" alt="Kids Fun Park" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <h2 class="section-title">Layanan Kids Fun</h2>
+    <p class="section-desc">
+      Kami menyediakan berbagai aktivitas seru untuk anak-anak agar mereka dapat
+      bermain, belajar, dan berkembang dengan bahagia.
+    </p>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <img src="brithday party.jpg" alt="Birthday Party" />
+        <div class="service-content">
+          <h3>Pesta Ulang Tahun</h3>
+          <p>
+            Rayakan momen spesial anak dengan pesta ulang tahun yang meriah,
+            dekorasi menarik, dan suasana penuh keceriaan.
+          </p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="art class.jpg" alt="Art Class" />
+        <div class="service-content">
+          <h3>Kelas Seni & Kreativitas</h3>
+          <p>
+            Anak-anak dapat menggambar, mewarnai, dan berkarya bersama teman-teman
+            dalam kegiatan edukatif yang menyenangkan.
+          </p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="childern.webp" alt="Outdoor Play" />
+        <div class="service-content">
+          <h3>Permainan Anak</h3>
+          <p>
+            Beragam permainan aktif yang membuat anak lebih ceria, percaya diri,
+            dan menikmati waktu bermain bersama.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <h2 class="section-title">Galeri Kids Fun</h2>
+    <p class="section-desc">
+      Berikut beberapa suasana seru dan penuh warna dari area bermain Kids Fun.
+    </p>
+
+    <div class="gallery-grid">
+      <img src="indor.webp" alt="Indoor Playground" />
+      <img src="kids fun.jpg" alt="Kids Fun Area" />
+      <img src="hero.webp" alt="Kids Fun Main View" />
+      <img src="brithday party.jpg" alt="Birthday Event" />
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ayo Bermain Bersama Kids Fun!</h2>
+    <p>
+      Jadikan hari anak-anak lebih bahagia dengan berbagai wahana, aktivitas edukatif,
+      dan suasana bermain yang aman serta menyenangkan.
+    </p>
+    <a href="#contact" class="btn-secondary">Daftar Sekarang</a>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2 class="section-title">Hubungi Kami</h2>
+    <p class="section-desc">
+      Silakan kirim pesan untuk informasi pemesanan, acara ulang tahun, atau pertanyaan lainnya.
+    </p>
+
+    <div class="contact-box">
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Nama Lengkap" />
+        <input type="email" id="email" placeholder="Email" />
+        <textarea id="message" placeholder="Tulis pesan Anda..."></textarea>
+        <button type="submit" class="btn-primary">Kirim Pesan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Kids Fun. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (name === "" || email === "" || message === "") {
+        alert("Semua field harus diisi.");
+        return;
+      }
+
+      if (!email.includes("@") || !email.includes(".")) {
+        alert("Format email tidak valid.");
+        return;
+      }
+
+      alert("Pesan berhasil dikirim. Terima kasih sudah menghubungi Kids Fun!");
+      contactForm.reset();
+    });
+  </script>
+
+</body>
+</html>
